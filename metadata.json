@@ -1,0 +1,6 @@
+{
+  "name": "Keypulse — 2FA Authenticator & TOTP Generator",
+  "description": "Oversized, one-click copy 2FA authenticator and TOTP code generator that runs locally in your browser with QR import/export and an interactive RFC 6238 guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

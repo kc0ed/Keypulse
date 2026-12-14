@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  button,
+  [role="button"],
+  [role="radio"],
+  [role="radiogroup"],
+  [role="switch"],
+  [role="tab"],
+  [role="progressbar"],
+  label,
+  nav,
+  header,
+  footer {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.totp-digit-display {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 1, "tnum" 1;
+}
+
+/* Luminous canvas & architectural hairline framing for the Liquid Glass edition
+   (all actual optical glass surfaces are rendered by src/components/liquid-glass/) */
+.lg-canvas {
+  background-color: #f7f8fc;
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.08), transparent 44%),
+    radial-gradient(circle at 84% 6%, rgba(244, 114, 182, 0.07), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(52, 211, 153, 0.06), transparent 45%);
+}
+
+.dark .lg-canvas {
+  background-color: #0b0f1a;
+  background-image:
+    radial-gradient(circle at 16% 0%, rgba(56, 189, 248, 0.2), transparent 46%),
+    radial-gradient(circle at 86% 8%, rgba(168, 85, 247, 0.16), transparent 42%),
+    radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.14), transparent 48%);
+}
+
+.lg-floating-bar {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+
+.dark .lg-floating-bar {
+  background: rgba(22, 30, 46, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.42),
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+}
+
+/* Static glass panels over the smooth canvas gradient (no redundant backdrop-filter
+   so Liquid Glass WebGL buttons/tabs inside them snapshot instantaneously). */
+.lg-glass-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.dark .lg-glass-panel {
+  background: linear-gradient(180deg, rgba(26, 35, 54, 0.78), rgba(18, 25, 40, 0.7));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.42),
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.lg-corner-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+}
+
+.dark .lg-corner-dot {
+  background: #0b0f1a;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+
+/* Single continuous GPU-composited wave for Light/Dark switching (zero mid-transition pause) */
+@keyframes lg-theme-wave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+  }
+  22% {
+    transform: translate(-50%, -50%) scale(calc(var(--wave-scale, 14) * 0.92));
+    opacity: 0.96;
+  }
+  52% {
+    transform: translate(-50%, -50%) scale(calc(var(--wave-scale, 14) * 1.12));
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(calc(var(--wave-scale, 14) * 1.32));
+    opacity: 0;
+  }
+}
+
+.lg-theme-wave {
+  animation: lg-theme-wave 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+  contain: strict;
+}
